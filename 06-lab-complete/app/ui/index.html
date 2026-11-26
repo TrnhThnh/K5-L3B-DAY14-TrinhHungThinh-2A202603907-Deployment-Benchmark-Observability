@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Giao diện hỏi đáp cho AI Agent Day 14.">
+  <title>Agent Lab · Day 14</title>
+  <link rel="stylesheet" href="/ui/styles.css">
+  <script src="/ui/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="Agent Lab, trang chủ"><span class="mark" aria-hidden="true">✳</span> Agent Lab</a>
+    <nav aria-label="Điều hướng">
+      <a href="/" aria-current="page"><span aria-hidden="true">◈</span> Hỏi đáp</a>
+      <a href="/docs"><span aria-hidden="true">↗</span> Tài liệu API</a>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="availability" id="availability" role="status"><span></span> Đang kiểm tra agent…</div>
+      <div class="course">AICB-P1 / DAY 14</div>
+    </div>
+  </aside>
+  <main>
+    <div class="topline"><span>Không gian thử nghiệm</span><span>Mock LLM</span></div>
+    <header class="hero">
+      <div>
+        <p class="eyebrow">DEPLOYMENT / OBSERVABILITY</p>
+        <h1>Hỏi agent<span>.</span></h1>
+        <p>Thử hỏi về Docker, triển khai hoặc health check và xem phản hồi trực tiếp từ API.</p>
+      </div>
+      <div class="orbit" aria-hidden="true"><i></i><i></i><i></i><b>✳</b></div>
+    </header>
+    <section class="workspace" aria-label="Hỏi đáp agent">
+      <form id="ask-form" method="post" action="/ask" autocomplete="off">
+        <div class="field">
+          <label for="api-key">API key</label>
+          <div class="key-control">
+            <input id="api-key" type="password" required autocapitalize="off" spellcheck="false" placeholder="Nhập AGENT_API_KEY">
+            <button id="toggle-key" type="button" aria-controls="api-key" aria-pressed="false">Hiện</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="question">Câu hỏi</label>
+          <textarea id="question" name="question" rows="3" maxlength="2000" required placeholder="Bạn muốn hỏi gì?"></textarea>
+        </div>
+        <div class="prompt-row" aria-label="Câu hỏi gợi ý">
+          <button type="button" data-question="Docker là gì?">Docker là gì?</button>
+          <button type="button" data-question="Deployment hoạt động thế nào?">Deployment</button>
+          <button type="button" data-question="Health check dùng để làm gì?">Health check</button>
+        </div>
+        <button class="submit" id="submit" type="submit">Gửi câu hỏi <span aria-hidden="true">↗</span></button>
+        <p id="message" role="status" hidden></p>
+      </form>
+      <section class="response" aria-labelledby="answer-title" aria-live="polite">
+        <div class="response-head"><span aria-hidden="true">✳</span><h2 id="answer-title">Phản hồi</h2></div>
+        <p id="answer" class="empty">Phản hồi sẽ hiển thị tại đây.</p>
+        <dl id="metrics" hidden>
+          <div><dt>Thời gian phản hồi</dt><dd id="duration"></dd></div>
+          <div><dt>Chi phí ước tính</dt><dd id="cost"></dd></div>
+        </dl>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

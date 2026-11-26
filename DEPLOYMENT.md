@@ -35,6 +35,8 @@ Nếu `/health` trả 200 còn `/ready` trả 503, kiểm tra `REDIS_URL` trên 
 
 ## Kiểm tra sau khi deploy
 
+URL gốc mở giao diện hỏi đáp. Nhập `AGENT_API_KEY` và câu hỏi để thử agent. Swagger vẫn có tại `/docs`.
+
 Đặt `BASE` thành URL công khai và `AGENT_API_KEY` thành khóa trong môi trường terminal. Các lệnh in riêng mã HTTP để chụp minh chứng.
 
 ```bash

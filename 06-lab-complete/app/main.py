@@ -2,10 +2,12 @@ import json
 import logging
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from time import perf_counter
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse, RedirectResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from redis import RedisError
 
@@ -39,6 +41,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="Production AI Agent", lifespan=lifespan)
+ui_directory = Path(__file__).with_name("ui")
+app.mount("/ui", StaticFiles(directory=ui_directory), name="ui")
 
 
 class AskRequest(BaseModel):
@@ -61,7 +65,7 @@ async def redis_unavailable(request: Request, exc: RedisError):
 
 @app.get("/", include_in_schema=False)
 def index():
-    return RedirectResponse(url="/docs")
+    return FileResponse(ui_directory / "index.html")
 
 
 @app.get("/health")
