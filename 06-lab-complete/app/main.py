@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 from time import perf_counter
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 from redis import RedisError
 
@@ -57,6 +57,11 @@ async def log_request(request: Request, call_next):
 @app.exception_handler(RedisError)
 async def redis_unavailable(request: Request, exc: RedisError):
     return JSONResponse(status_code=503, content={"detail": "Redis unavailable"})
+
+
+@app.get("/", include_in_schema=False)
+def index():
+    return RedirectResponse(url="/docs")
 
 
 @app.get("/health")

@@ -2,7 +2,9 @@
 
 ## URL công khai
 
-Nền tảng đã chọn là Render. Đang kiểm tra lỗi deploy và chưa xác minh được URL public.
+Nền tảng là Render. URL public: https://k5-l3b-day14-trinhhungthinh-2a202603907.onrender.com
+
+Kiểm tra trên Render ngày 26/11/2026 xác nhận `GET /health` trả 200, `GET /ready` trả 200 với `{"ready":true}`, `POST /ask` thiếu key trả 401 và `POST /ask` với key hợp lệ trả 200. Giao diện Swagger tại `/docs` cũng trả 200.
 
 ## Cấu hình Render
 
