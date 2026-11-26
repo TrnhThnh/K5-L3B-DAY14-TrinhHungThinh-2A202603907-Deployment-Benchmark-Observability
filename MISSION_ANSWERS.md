@@ -43,6 +43,8 @@ Image advanced giảm **85,62%**. Runtime dùng base slim và chỉ copy các de
 
 Railway lấy cấu hình build và health check từ `railway.toml`. Render khai báo web service Docker, root của service và cách cấp biến bí mật trong `render.yaml`. Cả hai trỏ health check vào `/health`. Xem [DEPLOYMENT.md](DEPLOYMENT.md) để biết trạng thái URL công khai.
 
+Agent đang chạy trên [Render](https://k5-l3b-day14-trinhhungthinh-2a202603907.onrender.com/). Bốn kiểm tra HTTP lần lượt trả 200, 200, 401 và 200.
+
 Cloud Build chạy bước kiểm tra trước, build Docker image rồi gắn tag theo commit.
 Pipeline đẩy image lên registry và deploy đúng image có tag commit đó lên Cloud Run.
 `service.yaml` minh họa cấu hình riêng cho Cloud Run, gồm concurrency 80 và tối đa 10 instance.
@@ -69,19 +71,28 @@ API key xác thực bằng một khóa dùng chung. JWT có chữ ký, thời h�
 
 ## Part 6 — Production readiness
 
-Script chấm trên Windows xác nhận **42/42 kiểm tra đã chạy**, gồm build image **273 MB** và Docker shutdown **exit code 0 trong 0,6 giây**. Riêng mục gửi SIGTERM từ Python Windows được đánh dấu bỏ qua. Script chấm trong container Linux với Redis thật xác nhận **39/39 kiểm tra đã chạy**, gồm request đang xử lý vẫn trả **200** và Uvicorn thoát **exit code 0** khi nhận SIGTERM. Hai kết quả kiểm tra bổ sung cho nhau.
+Chạy toàn bộ `python check_production_ready.py` trên Linux với Docker và Redis tạm. Image đo được **273 MB**. Request đang xử lý vẫn trả **200** khi nhận SIGTERM. Docker shutdown có exit code **0** sau **0,5 giây**.
 
 ```text
-Windows · chế độ đầy đủ
-Result: 11/12 tiêu chí đạt · 42/42 checks passed
-⚠️ Chưa kiểm tra được: Graceful shutdown
-
-Linux · --skip-docker
-✅ Khi chạy: SIGTERM lúc đang có request → request vẫn 200, process tự thoát — exit code 0
-Result: 10/12 tiêu chí đạt · 39/39 checks passed
+📋 Checklist Deliverable
+   ✅ Dockerfile (multi-stage, < 500 MB)
+   ✅ docker-compose.yml (agent + redis)
+   ✅ .dockerignore
+   ✅ Health check endpoint (GET /health)
+   ✅ Readiness endpoint (GET /ready)
+   ✅ API Key authentication
+   ✅ Rate limiting
+   ✅ Cost guard
+   ✅ Config từ environment variables
+   ✅ Structured logging
+   ✅ Graceful shutdown
+   ✅ Public URL ready (Railway / Render config)
+Result: 12/12 tiêu chí đạt · 43/43 checks passed
+🎉 PASS 12/12 — PRODUCTION READY! Deploy nào!
 ```
 
 ## AI log
 
 - Yêu cầu bắt đầu làm lab. Codex đọc quy định K5, kiểm tra Python, Docker và WSL2, chạy thử hai app Part 1 và ghi lại kết quả cùng bảng so sánh. Code mẫu giữ nguyên. Kết quả trên do Codex chạy local.
 - Yêu cầu hoàn thiện repo. Codex triển khai các TODO Part 6, chạy các ví dụ Docker, gateway, scaling và chấm Part 6 trên Windows và Linux. Codex chạy benchmark local, bổ sung hai tài liệu JWT và HPA vào knowledge base rồi chạy lại quality gate. Các số liệu lấy từ đầu ra thực tế.
+- Yêu cầu hoàn tất minh chứng. Codex chạy lại bộ chấm đầy đủ trên Linux với Docker, xác minh bốn request Render, chụp giao diện và kết quả thử. Người nộp cung cấp ảnh Render Dashboard.

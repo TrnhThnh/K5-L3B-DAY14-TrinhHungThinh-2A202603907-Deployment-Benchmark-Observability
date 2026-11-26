@@ -44,4 +44,10 @@ curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" -H 'Content-Type: 
 curl -sS -o /dev/null -w '%{http_code}\n' -X POST "$BASE/ask" -H 'Content-Type: application/json' -H "X-API-Key: $AGENT_API_KEY" -d '{"question":"Hello"}'
 ```
 
-Mã dự kiến lần lượt là **200, 200, 401, 200**. Ba ảnh CP6 cần lấy trên môi trường cloud sau khi có URL.
+Mã đã xác minh lần lượt là **200, 200, 401, 200**.
+
+## Minh chứng
+
+- [Render Dashboard với trạng thái Live](screenshots/dashboard.png)
+- [Swagger UI của service trên Render](screenshots/running.png)
+- [Kết quả bốn request HTTPS](screenshots/test.png)
